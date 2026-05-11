@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>マーケティング用語200 | Track Learning</title>
+  <meta name="description" content="インターン生向けマーケティング用語200を、検索・章ナビ・カード・小テストで学べる静的Web教材。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=IBM+Plex+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="トップへ戻る">
+      <span class="brand-mark">M</span>
+      <span>Marketing Track</span>
+    </a>
+    <nav class="topnav" aria-label="主要ナビゲーション">
+      <a href="#map">コース</a>
+      <a href="#terms">用語</a>
+      <a href="#practice">演習</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Intern Learning Course / 200 terms</p>
+        <h1 id="hero-title">マーケティングを、<br>長距離走のように<br>理解する。</h1>
+        <p class="lead">「誰に、何を、なぜ、どう届けるのか」を、陸上競技の例でつかむ学習サイト。辞書として引く、章ごとに走る、カードで復習する。3つの入り口で200語を扱えます。</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#terms">用語を探す</a>
+          <a class="button ghost" href="#practice">小テストへ</a>
+        </div>
+      </div>
+      <div class="stadium" aria-label="学習コースの概念図">
+        <div class="track-ring">
+          <span class="lane lane-1"></span>
+          <span class="lane lane-2"></span>
+          <span class="lane lane-3"></span>
+          <span class="runner-dot"></span>
+          <div class="infield">
+            <strong>200</strong>
+            <span>terms</span>
+          </div>
+        </div>
+        <div class="pace-card">
+          <span>Today's focus</span>
+          <strong id="focusTerm">顧客起点</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="教材の概要">
+      <div><strong id="termCount">200</strong><span>用語</span></div>
+      <div><strong id="chapterCount">11</strong><span>章</span></div>
+      <div><strong>3</strong><span>学習モード</span></div>
+      <div><strong id="readCount">0</strong><span>確認済み</span></div>
+    </section>
+
+    <section class="course-map" id="map" aria-labelledby="map-title">
+      <div class="section-heading">
+        <p class="eyebrow">Course Map</p>
+        <h2 id="map-title">全体像を先に見る</h2>
+        <p>基本思想からBtoBまで、概念がどの順番でつながるかを1本のコースにしました。</p>
+      </div>
+      <div class="map-grid" id="chapterMap"></div>
+    </section>
+
+    <section class="workspace" id="terms" aria-labelledby="terms-title">
+      <aside class="sidebar">
+        <div class="section-heading compact">
+          <p class="eyebrow">Find Terms</p>
+          <h2 id="terms-title">用語カード</h2>
+        </div>
+        <label class="search-box">
+          <span>検索</span>
+          <input id="searchInput" type="search" placeholder="例: ペルソナ、LTV、SEO" autocomplete="off">
+        </label>
+        <div class="filter-group" aria-label="難易度フィルター">
+          <button class="chip active" data-filter="all">すべて</button>
+          <button class="chip" data-filter="starter">基礎</button>
+          <button class="chip" data-filter="strategy">戦略</button>
+          <button class="chip" data-filter="growth">集客・継続</button>
+        </div>
+        <div class="chapter-list" id="chapterList"></div>
+      </aside>
+      <div class="term-panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Card Deck</p>
+            <h2 id="currentViewTitle">すべての用語</h2>
+          </div>
+          <p id="resultCount" class="result-count">200件</p>
+        </div>
+        <div class="term-grid" id="termGrid"></div>
+      </div>
+    </section>
+
+    <section class="practice" id="practice" aria-labelledby="practice-title">
+      <div class="practice-card flashcard">
+        <p class="eyebrow">Flash Card</p>
+        <h2 id="practice-title">1枚ずつ復習する</h2>
+        <button class="flash" id="flashCard" type="button" aria-label="カードを裏返す">
+          <span class="flash-label">TERM</span>
+          <strong id="flashTerm">マーケティング</strong>
+          <span id="flashDefinition">クリックで説明を表示</span>
+        </button>
+        <div class="practice-actions">
+          <button class="button ghost" id="prevFlash" type="button">前へ</button>
+          <button class="button primary" id="nextFlash" type="button">次へ</button>
+        </div>
+      </div>
+      <div class="practice-card quiz">
+        <p class="eyebrow">Quick Check</p>
+        <h2>説明から用語を当てる</h2>
+        <p id="quizQuestion" class="quiz-question"></p>
+        <div id="quizChoices" class="quiz-choices"></div>
+        <p id="quizFeedback" class="quiz-feedback" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="takeaway" aria-labelledby="takeaway-title">
+      <p class="eyebrow">Takeaway</p>
+      <h2 id="takeaway-title">最後に残す問い</h2>
+      <div id="takeawayList" class="takeaway-list"></div>
+      <p class="source-note">Source: <a href="https://note.com/positaku/n/n3131723e7e53" target="_blank" rel="noopener noreferrer">note「インターン生がまず知っておくべきマーケティング用語200」</a></p>
+    </section>
+  </main>
+
+  <dialog id="termDialog" class="term-dialog">
+    <button class="dialog-close" id="closeDialog" type="button" aria-label="閉じる">×</button>
+    <p class="eyebrow" id="dialogChapter"></p>
+    <h2 id="dialogTerm"></h2>
+    <p id="dialogDefinition"></p>
+    <div class="example-box">
+      <span>陸上の例</span>
+      <p id="dialogExample"></p>
+    </div>
+    <button class="button primary" id="markRead" type="button">確認済みにする</button>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
